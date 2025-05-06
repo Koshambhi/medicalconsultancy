@@ -1,13 +1,38 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+
+import React from "react";
+import { AppProvider } from "../context/AppContext";
+import { AppView } from "../types";
+import Layout from "../components/Layout";
+import ChatInterface from "../components/Chat/ChatInterface";
+import DoctorList from "../components/Doctors/DoctorList";
+import DoctorProfile from "../components/Doctors/DoctorProfile";
+import BookingForm from "../components/Booking/BookingForm";
+import Confirmation from "../components/Booking/Confirmation";
+import ConsultationHistory from "../components/History/ConsultationHistory";
+import Settings from "../components/Settings/Settings";
+import { useAppContext } from "../context/AppContext";
+
+const AppContent = () => {
+  const { currentView } = useAppContext();
+
+  return (
+    <Layout>
+      {currentView === AppView.CHAT && <ChatInterface />}
+      {currentView === AppView.DOCTORS && <DoctorList />}
+      {currentView === AppView.DOCTOR_PROFILE && <DoctorProfile />}
+      {currentView === AppView.BOOKING && <BookingForm />}
+      {currentView === AppView.CONFIRMATION && <Confirmation />}
+      {currentView === AppView.HISTORY && <ConsultationHistory />}
+      {currentView === AppView.SETTINGS && <Settings />}
+    </Layout>
+  );
+};
 
 const Index = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-gray-600">Start building your amazing project here!</p>
-      </div>
-    </div>
+    <AppProvider>
+      <AppContent />
+    </AppProvider>
   );
 };
 
