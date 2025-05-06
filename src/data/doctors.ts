@@ -1,57 +1,54 @@
+// Doctor types
+export interface Doctor {
+  id: string;
+  name: string;
+  specialty: string;
+  description: string;
+  gender: 'male' | 'female' | 'other';
+  profileImage: string;
+  experience: number;
+  location: string;
+  distance?: number;
+  consultationModes: ('video' | 'audio' | 'chat')[];
+  languages: string[];
+  rating: number;
+  reviewCount: number;
+  availability: {
+    today: boolean;
+    nextAvailable?: string;
+  };
+}
 
-import { Doctor } from "../types";
-
-// Sample data for doctors
-export const doctors: Doctor[] = [
+// Example doctor data
+export const doctors = [
   {
-    id: "d1",
-    name: "Dr. Sarah Johnson",
-    specialty: "Neurologist",
-    description: "Specializes in headaches, migraines, and other neurological disorders with over 12 years of experience.",
-    gender: "female",
-    profileImage: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=300&h=300",
-    experience: 12,
-    location: "Downtown Medical Center",
-    distance: 2.5,
+    id: "1",
+    name: "Dr. James Wilson",
+    specialty: "General Physician",
+    description: "Dr. James Wilson is a dedicated physician with over 15 years of experience in treating a wide range of medical conditions. He specializes in diagnosing complex cases and developing personalized treatment plans.",
+    gender: "male",
+    profileImage: "https://randomuser.me/api/portraits/men/35.jpg",
+    experience: 15,
+    location: "Family Health Clinic",
     consultationModes: ["video", "audio", "chat"],
     languages: ["English", "Spanish"],
     rating: 4.8,
-    reviewCount: 124,
+    reviewCount: 120,
     availability: {
       today: true
     }
   },
   {
-    id: "d2",
-    name: "Dr. Michael Chen",
-    specialty: "Cardiologist",
-    description: "Expert in heart conditions, chest pain, and cardiovascular health with 15 years of clinical experience.",
+    id: "2",
+    name: "Dr. R S Shah",
+    specialty: "MD Physician",
+    description: "Dr. R S Shah is an experienced physician with expertise in internal medicine. Providing high-quality care to patients with a focus on preventive health and chronic disease management.",
     gender: "male",
-    profileImage: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=300&h=300",
-    experience: 15,
-    location: "Heart & Vascular Institute",
-    distance: 3.8,
-    consultationModes: ["video", "audio"],
-    languages: ["English", "Mandarin"],
-    rating: 4.9,
-    reviewCount: 210,
-    availability: {
-      today: false,
-      nextAvailable: "Tomorrow"
-    }
-  },
-  {
-    id: "d3",
-    name: "Dr. Emily Rodriguez",
-    specialty: "Gastroenterologist",
-    description: "Focuses on digestive issues, stomach pain, and gastrointestinal health with 10 years of dedicated practice.",
-    gender: "female",
-    profileImage: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=300&h=300",
-    experience: 10,
-    location: "Digestive Health Center",
-    distance: 1.2,
-    consultationModes: ["video", "chat"],
-    languages: ["English", "Spanish", "Portuguese"],
+    profileImage: "https://randomuser.me/api/portraits/men/42.jpg",
+    experience: 12,
+    location: "Bangalore",
+    consultationModes: ["video", "audio", "chat"],
+    languages: ["English", "Hindi", "Kannada"],
     rating: 4.7,
     reviewCount: 98,
     availability: {
@@ -59,111 +56,205 @@ export const doctors: Doctor[] = [
     }
   },
   {
-    id: "d4",
-    name: "Dr. James Wilson",
-    specialty: "General Physician",
-    description: "Comprehensive care for various health concerns including common illnesses, preventive care, and chronic disease management.",
-    gender: "male",
-    profileImage: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=300&h=300",
-    experience: 8,
-    location: "Family Health Clinic",
-    distance: 0.7,
+    id: "3",
+    name: "Dr. Emily Carter",
+    specialty: "Dermatologist",
+    description: "Dr. Emily Carter is a board-certified dermatologist specializing in medical, surgical, and cosmetic dermatology. She is dedicated to providing the highest quality of care to her patients.",
+    gender: "female",
+    profileImage: "https://randomuser.me/api/portraits/women/24.jpg",
+    experience: 10,
+    location: "Skin Health Center",
     consultationModes: ["video", "audio", "chat"],
     languages: ["English"],
-    rating: 4.6,
-    reviewCount: 156,
-    availability: {
-      today: true
-    }
-  },
-  {
-    id: "d5",
-    name: "Dr. Lisa Patel",
-    specialty: "Dermatologist",
-    description: "Expert in skin conditions, allergies, and dermatological procedures with extensive training and research.",
-    gender: "female",
-    profileImage: "https://images.unsplash.com/photo-1651008376811-b90baee60c1f?auto=format&fit=crop&q=80&w=300&h=300",
-    experience: 11,
-    location: "Skin & Wellness Center",
-    distance: 4.3,
-    consultationModes: ["video", "chat"],
-    languages: ["English", "Hindi", "Gujarati"],
     rating: 4.9,
-    reviewCount: 187,
+    reviewCount: 155,
     availability: {
       today: false,
-      nextAvailable: "In 2 days"
+      nextAvailable: "Tomorrow"
     }
   },
   {
-    id: "d6",
-    name: "Dr. Robert Taylor",
-    specialty: "Psychiatrist",
-    description: "Compassionate care for mental health concerns including anxiety, depression, and stress management.",
+    id: "4",
+    name: "Dr. Michael Brown",
+    specialty: "Cardiologist",
+    description: "Dr. Michael Brown is a leading cardiologist with extensive experience in diagnosing and treating heart conditions. He is committed to helping his patients improve their cardiovascular health.",
     gender: "male",
-    profileImage: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=300&h=300",
-    experience: 14,
-    location: "Mental Wellness Institute",
-    distance: 5.1,
+    profileImage: "https://randomuser.me/api/portraits/men/8.jpg",
+    experience: 18,
+    location: "Heart Care Clinic",
     consultationModes: ["video", "audio"],
-    languages: ["English", "French"],
-    rating: 4.8,
-    reviewCount: 132,
+    languages: ["English"],
+    rating: 4.6,
+    reviewCount: 89,
+    availability: {
+      today: false,
+      nextAvailable: "2 days"
+    }
+  },
+  {
+    id: "5",
+    name: "Dr. Aisha Khan",
+    specialty: "Pediatrician",
+    description: "Dr. Aisha Khan is a compassionate pediatrician dedicated to providing comprehensive medical care for infants, children, and adolescents. She focuses on creating a nurturing environment for her young patients.",
+    gender: "female",
+    profileImage: "https://randomuser.me/api/portraits/women/66.jpg",
+    experience: 9,
+    location: "Children's Medical Center",
+    consultationModes: ["video", "chat"],
+    languages: ["English", "Urdu"],
+    rating: 4.7,
+    reviewCount: 112,
     availability: {
       today: true
+    }
+  },
+  {
+    id: "6",
+    name: "Dr. Robert Smith",
+    specialty: "Orthopedic Surgeon",
+    description: "Dr. Robert Smith is a skilled orthopedic surgeon specializing in the treatment of musculoskeletal conditions and injuries. He is dedicated to helping his patients regain mobility and live pain-free lives.",
+    gender: "male",
+    profileImage: "https://randomuser.me/api/portraits/men/52.jpg",
+    experience: 20,
+    location: "Orthopedic Associates",
+    consultationModes: ["video", "audio"],
+    languages: ["English"],
+    rating: 4.5,
+    reviewCount: 76,
+    availability: {
+      today: false,
+      nextAvailable: "3 days"
+    }
+  },
+  {
+    id: "7",
+    name: "Dr. Maria Garcia",
+    specialty: "Ophthalmologist",
+    description: "Dr. Maria Garcia is a board-certified ophthalmologist specializing in the diagnosis and treatment of eye diseases and vision disorders. She is committed to providing the highest quality of eye care to her patients.",
+    gender: "female",
+    profileImage: "https://randomuser.me/api/portraits/women/11.jpg",
+    experience: 14,
+    location: "Eye Care Clinic",
+    consultationModes: ["video", "audio", "chat"],
+    languages: ["English", "Spanish"],
+    rating: 4.8,
+    reviewCount: 130,
+    availability: {
+      today: true
+    }
+  },
+  {
+    id: "8",
+    name: "Dr. David Lee",
+    specialty: "Psychiatrist",
+    description: "Dr. David Lee is a compassionate psychiatrist specializing in the diagnosis and treatment of mental health disorders. He is dedicated to helping his patients improve their emotional well-being and lead fulfilling lives.",
+    gender: "male",
+    profileImage: "https://randomuser.me/api/portraits/men/47.jpg",
+    experience: 11,
+    location: "Mental Health Center",
+    consultationModes: ["video", "chat"],
+    languages: ["English", "Korean"],
+    rating: 4.9,
+    reviewCount: 165,
+    availability: {
+      today: false,
+      nextAvailable: "Tomorrow"
+    }
+  },
+  {
+    id: "9",
+    name: "Dr. Sarah Johnson",
+    specialty: "Neurologist",
+    description: "Dr. Sarah Johnson is a board-certified neurologist specializing in the diagnosis and treatment of neurological disorders. She is committed to providing the highest quality of care to her patients.",
+    gender: "female",
+    profileImage: "https://randomuser.me/api/portraits/women/39.jpg",
+    experience: 16,
+    location: "Neurology Clinic",
+    consultationModes: ["video", "audio"],
+    languages: ["English"],
+    rating: 4.7,
+    reviewCount: 95,
+    availability: {
+      today: true
+    }
+  },
+  {
+    id: "10",
+    name: "Dr. Kevin Chen",
+    specialty: "Gastroenterologist",
+    description: "Dr. Kevin Chen is a skilled gastroenterologist specializing in the diagnosis and treatment of digestive system disorders. He is dedicated to helping his patients improve their digestive health and overall well-being.",
+    gender: "male",
+    profileImage: "https://randomuser.me/api/portraits/men/29.jpg",
+    experience: 13,
+    location: "Digestive Health Center",
+    consultationModes: ["video", "audio", "chat"],
+    languages: ["English", "Chinese"],
+    rating: 4.6,
+    reviewCount: 82,
+    availability: {
+      today: false,
+      nextAvailable: "2 days"
     }
   }
 ];
 
-// Helper function to match symptoms to specialties
-export const specialtyBySymptom: Record<string, string[]> = {
-  "headache": ["Neurologist"],
-  "migraine": ["Neurologist"],
-  "dizziness": ["Neurologist", "General Physician"],
-  "chest pain": ["Cardiologist", "General Physician"],
-  "heart": ["Cardiologist"],
-  "palpitations": ["Cardiologist"],
-  "stomach pain": ["Gastroenterologist", "General Physician"],
-  "nausea": ["Gastroenterologist", "General Physician"],
-  "vomiting": ["Gastroenterologist", "General Physician"],
-  "diarrhea": ["Gastroenterologist", "General Physician"],
-  "constipation": ["Gastroenterologist", "General Physician"],
-  "rash": ["Dermatologist", "General Physician"],
-  "skin": ["Dermatologist"],
-  "acne": ["Dermatologist"],
-  "eczema": ["Dermatologist"],
-  "anxiety": ["Psychiatrist", "General Physician"],
-  "depression": ["Psychiatrist"],
-  "stress": ["Psychiatrist", "General Physician"],
-  "fever": ["General Physician"],
-  "cold": ["General Physician"],
-  "flu": ["General Physician"],
-  "cough": ["General Physician"],
-  "sore throat": ["General Physician"],
-  "pain": ["General Physician"]
-};
-
-// Function to find relevant doctors based on symptoms
-export const findDoctorsBySymptoms = (symptoms: string): Doctor[] => {
-  const lowerSymptoms = symptoms.toLowerCase();
-  const relevantSpecialties = new Set<string>();
+// Function to find doctors based on symptoms
+export function findDoctorsBySymptoms(symptoms: string): any[] {
+  // Convert symptoms to lowercase for case-insensitive matching
+  const lowercaseSymptoms = symptoms.toLowerCase();
   
-  // Check for matching symptoms in our mapping
-  Object.entries(specialtyBySymptom).forEach(([symptom, specialties]) => {
-    if (lowerSymptoms.includes(symptom)) {
-      specialties.forEach(specialty => relevantSpecialties.add(specialty));
+  // Keywords for different specialties
+  const specialtyKeywords = {
+    "headache": ["neurologist", "general physician", "md physician"],
+    "migraine": ["neurologist"],
+    "back pain": ["orthopedic", "physiotherapist"],
+    "skin": ["dermatologist"],
+    "eye": ["ophthalmologist"],
+    "heart": ["cardiologist"],
+    "stomach": ["gastroenterologist"],
+    "mental health": ["psychiatrist", "psychologist"],
+    "fever": ["general physician", "md physician"],
+    "cold": ["general physician", "md physician"],
+    "cough": ["general physician", "pulmonologist", "md physician"],
+    "joint pain": ["orthopedic", "rheumatologist"],
+    "allergies": ["allergist", "immunologist"],
+    "ear": ["ent specialist"],
+    "throat": ["ent specialist"],
+    "nose": ["ent specialist"],
+    "children": ["pediatrician"],
+    "pregnancy": ["gynecologist", "obstetrician"],
+    "diabetes": ["endocrinologist", "md physician"],
+    "breathing": ["pulmonologist"],
+    "lung": ["pulmonologist"],
+    "sleep": ["neurologist", "psychiatrist", "sleep specialist"],
+    "book": ["general physician", "md physician"],
+    "appointment": ["general physician", "md physician"],
+    "consultation": ["general physician", "md physician"]
+  };
+  
+  // Find matching specialties based on symptoms
+  let matchedSpecialties: string[] = [];
+  
+  // Check for each keyword in the symptoms
+  Object.entries(specialtyKeywords).forEach(([keyword, specialties]) => {
+    if (lowercaseSymptoms.includes(keyword)) {
+      matchedSpecialties = [...matchedSpecialties, ...specialties];
     }
   });
   
-  // If no specific symptoms matched, return general physicians
-  if (relevantSpecialties.size === 0) {
-    relevantSpecialties.add("General Physician");
+  // If no specific symptom matches, return all general physicians
+  if (matchedSpecialties.length === 0) {
+    matchedSpecialties = ["general physician", "md physician"];
   }
   
-  // Return doctors that match the relevant specialties
-  return doctors.filter(doctor => 
-    Array.from(relevantSpecialties).some(specialty => 
-      doctor.specialty.includes(specialty)
-    )
-  );
-};
+  // Remove duplicates from matched specialties
+  matchedSpecialties = [...new Set(matchedSpecialties)];
+  
+  // Filter doctors by matched specialties
+  return doctors.filter(doctor => {
+    const doctorSpecialty = doctor.specialty.toLowerCase();
+    return matchedSpecialties.some(specialty => doctorSpecialty.includes(specialty.toLowerCase()));
+  });
+}
+
+// Export both doctors and findDoctorsBySymptoms

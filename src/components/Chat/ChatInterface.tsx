@@ -6,6 +6,8 @@ import { useAppContext } from "../../context/AppContext";
 import { findDoctorsBySymptoms } from "../../data/doctors";
 import ChatMessage from "./ChatMessage";
 import { AppView } from "../../types";
+import { useForm } from "react-hook-form";
+import { Form, FormField, FormItem, FormLabel, FormControl } from "@/components/ui/form";
 
 const ChatInterface: React.FC = () => {
   const {
@@ -17,17 +19,22 @@ const ChatInterface: React.FC = () => {
     filteredDoctors,
     setFilteredDoctors,
     setCurrentView,
-    setSelectedDoctor
+    setSelectedDoctor,
+    updatePatientInfo,
+    setPatientInfo
   } = useAppContext();
 
   const [message, setMessage] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const [waitingForDoctorConfirmation, setWaitingForDoctorConfirmation] = useState(false);
+  const [collectingPatientInfo, setCollectingPatientInfo] = useState(false);
+  const [patientName, setPatientName] = useState("");
+  const [patientPhone, setPatientPhone] = useState("");
 
   // Scroll to bottom of messages
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [chatMessages, isTyping]);
+  }, [chatMessages, isTyping, collectingPatientInfo]);
 
   const handleSendMessage = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
@@ -70,6 +77,35 @@ const ChatInterface: React.FC = () => {
       return;
     }
     
+    // Check if this is a booking request
+    if (userInput.includes("book") || 
+        userInput.includes("consultation") || 
+        userInput.includes("appointment") || 
+        userInput.includes("schedule")) {
+      
+      if (filteredDoctors.length > 0) {
+        // Set the first doctor as selected if not already set
+        if (filteredDoctors.length === 1) {
+          setSelectedDoctor(filteredDoctors[0]);
+        }
+        
+        // Start collecting patient information
+        setIsTyping(true);
+        setTimeout(() => {
+          addAssistantMessage("Great! To book a consultation, I'll need some information from you. What is your full name?");
+          setCollectingPatientInfo(true);
+          setIsTyping(false);
+        }, 1000);
+        return;
+      }
+    }
+    
+    // Handle patient information collection
+    if (collectingPatientInfo) {
+      handlePatientInfoCollection(userInput);
+      return;
+    }
+    
     // Set typing indicator
     setIsTyping(true);
     
@@ -94,6 +130,36 @@ const ChatInterface: React.FC = () => {
         setIsTyping(false);
       }, 1000);
     }, 500);
+  };
+
+  const handlePatientInfoCollection = (userInput: string) => {
+    if (!patientName) {
+      setPatientName(userInput);
+      setIsTyping(true);
+      setTimeout(() => {
+        addAssistantMessage(`Thanks, ${userInput}. Now, please provide your contact number:`);
+        setIsTyping(false);
+      }, 1000);
+    } else if (!patientPhone) {
+      setPatientPhone(userInput);
+      setIsTyping(true);
+      
+      // Save patient info to context
+      updatePatientInfo({
+        fullName: patientName,
+        contactNumber: userInput
+      });
+      
+      setTimeout(() => {
+        addAssistantMessage("Thank you for providing your information. I'll now direct you to the booking page to complete your consultation booking.");
+        setIsTyping(false);
+        
+        // Wait a bit more before redirecting to show the message
+        setTimeout(() => {
+          setCurrentView(AppView.BOOKING);
+        }, 1500);
+      }, 1000);
+    }
   };
 
   const handleViewDoctors = () => {
