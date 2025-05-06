@@ -24,7 +24,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
         {children}
       </main>
       <footer className="py-4 text-center text-sm text-muted-foreground">
-        © {new Date().getFullYear()} Instant Doc Find - Find the right doctor instantly
+        © {new Date().getFullYear()} Instant Medical Consultancy Booking - Find the right doctor instantly
       </footer>
     </div>
   );

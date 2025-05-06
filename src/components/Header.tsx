@@ -38,7 +38,7 @@ const Header: React.FC = () => {
             className="font-bold text-lg text-primary cursor-pointer" 
             onClick={() => setCurrentView(AppView.CHAT)}
           >
-            Instant Doc Find
+            Instant Medical Consultancy Booking
           </div>
         </div>
         
