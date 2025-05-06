@@ -10,6 +10,14 @@ interface ChatMessageProps {
 const ChatMessage: React.FC<ChatMessageProps> = ({ message }) => {
   const isUser = message.role === "user";
   
+  // Format message content to handle newlines properly
+  const formattedContent = message.content.split('\n').map((line, i) => (
+    <React.Fragment key={i}>
+      {line}
+      {i < message.content.split('\n').length - 1 && <br />}
+    </React.Fragment>
+  ));
+  
   return (
     <div
       className={cn(
@@ -19,11 +27,13 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message }) => {
     >
       <div
         className={cn(
-          "chat-bubble",
-          isUser ? "user-message" : "assistant-message"
+          "chat-bubble max-w-[85%] p-3 rounded-lg",
+          isUser 
+            ? "user-message bg-primary text-primary-foreground" 
+            : "assistant-message bg-muted"
         )}
       >
-        {message.content}
+        {formattedContent}
       </div>
     </div>
   );

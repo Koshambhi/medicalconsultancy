@@ -14,12 +14,15 @@ const ChatInterface: React.FC = () => {
     addAssistantMessage,
     isTyping,
     setIsTyping,
+    filteredDoctors,
     setFilteredDoctors,
-    setCurrentView
+    setCurrentView,
+    setSelectedDoctor
   } = useAppContext();
 
   const [message, setMessage] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [waitingForDoctorConfirmation, setWaitingForDoctorConfirmation] = useState(false);
 
   // Scroll to bottom of messages
   useEffect(() => {
@@ -34,16 +37,44 @@ const ChatInterface: React.FC = () => {
     // Add user message to chat
     addUserMessage(message);
     
+    // Store the message before clearing input
+    const userInput = message.toLowerCase();
+    
     // Clear input field
     setMessage("");
+    
+    // Handle confirmation responses
+    if (waitingForDoctorConfirmation && 
+        (userInput.includes("yes") || userInput.includes("yeah") || userInput.includes("sure") || userInput.includes("ok"))) {
+      setWaitingForDoctorConfirmation(false);
+      
+      // Show doctor list response
+      setIsTyping(true);
+      setTimeout(() => {
+        if (filteredDoctors.length > 0) {
+          // Display doctor info in chat
+          const doctorListText = filteredDoctors.map(doc => 
+            `- ${doc.name}, ${doc.specialty} (${doc.location})`
+          ).join("\n");
+          
+          addAssistantMessage(`Here are the doctors that can help you:\n\n${doctorListText}\n\nYou can click the "Browse All Doctors" button below to see detailed profiles.`);
+          
+          // If there's only one doctor, set it as selected
+          if (filteredDoctors.length === 1) {
+            setSelectedDoctor(filteredDoctors[0]);
+          }
+        }
+        setIsTyping(false);
+      }, 1000);
+      
+      return;
+    }
     
     // Set typing indicator
     setIsTyping(true);
     
     // Process user message and generate response
     setTimeout(async () => {
-      const userInput = message.toLowerCase();
-      
       // Find doctors based on symptoms
       const matchedDoctors = findDoctorsBySymptoms(userInput);
       setFilteredDoctors(matchedDoctors);
@@ -51,7 +82,8 @@ const ChatInterface: React.FC = () => {
       // Generate assistant response
       let response = "";
       if (matchedDoctors.length > 0) {
-        response = `Based on your symptoms, I've found ${matchedDoctors.length} doctors who can help you. Would you like to see the list of doctors?`;
+        response = `Based on your symptoms, I've found ${matchedDoctors.length} doctor${matchedDoctors.length > 1 ? 's' : ''} who can help you. Would you like to see the list of doctors?`;
+        setWaitingForDoctorConfirmation(true);
       } else {
         response = "I understand you're not feeling well. Let me help you find the right doctor. Could you provide more details about your symptoms?";
       }
